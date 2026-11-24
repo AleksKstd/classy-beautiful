@@ -42,7 +42,7 @@ export function PopularProcedures({ procedures }: PopularProceduresProps) {
                 </span>
                 <span className="text-right">
                   {hasDiscount(procedure) && (
-                    <span className="mr-2 text-sm text-taupe-400 line-through">{formatPrice(procedure.price)}</span>
+                    <span className="mr-2 text-sm text-taupe-500 line-through">{formatPrice(procedure.price)}</span>
                   )}
                   <span className="font-display text-xl text-cocoa">{formatPrice(getFinalPrice(procedure))}</span>
                 </span>

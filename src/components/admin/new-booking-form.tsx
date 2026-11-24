@@ -141,7 +141,7 @@ export function NewBookingForm({ procedures, promotions, defaultOffice, onClose,
   };
 
   const fieldError = (key: string) =>
-    errors[key] ? <p id={`nb-${key}-error`} className="mt-1 text-xs text-red-600">{errors[key]}</p> : null;
+    errors[key] ? <p id={`nb-${key}-error`} className="mt-1 text-xs text-danger-600">{errors[key]}</p> : null;
   // aria wiring for an input with a possible error
   const invalid = (key: string) =>
     errors[key] ? { "aria-invalid": true as const, "aria-describedby": `nb-${key}-error` } : {};
@@ -274,7 +274,7 @@ export function NewBookingForm({ procedures, promotions, defaultOffice, onClose,
                 <Loader2 className="h-4 w-4 animate-spin" /> Зареждане...
               </p>
             ) : loaded.error ? (
-              <p className="mt-1 text-sm text-red-600">{loaded.error}</p>
+              <p className="mt-1 text-sm text-danger-600">{loaded.error}</p>
             ) : freeSlots.length === 0 ? (
               <p className="mt-1 text-sm text-taupe-500">Няма свободни часове за този ден.</p>
             ) : (
@@ -334,7 +334,7 @@ export function NewBookingForm({ procedures, promotions, defaultOffice, onClose,
           </div>
         </div>
 
-        {error && <p role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+        {error && <p role="alert" className="mt-4 rounded-lg bg-danger-50 p-3 text-sm text-danger-700">{error}</p>}
 
         <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row">
           <Button type="button" variant="outline" onClick={onClose} disabled={isPending} className="sm:flex-1">

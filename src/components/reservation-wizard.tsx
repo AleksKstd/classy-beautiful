@@ -147,6 +147,9 @@ function dateFromKey(key: string): Date {
 }
 
 // "Запомни ме": customer details kept only in this browser (localStorage), never in a cookie.
+/** Contact form fields, in on-screen order (used to focus the first one with an error). */
+const FORM_FIELDS = ["firstName", "lastName", "phone", "email", "note"] as const;
+
 const REMEMBER_KEY = "cb_customer_details";
 
 function loadRememberedDetails(): ReservationFormData | null {
@@ -401,14 +404,30 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
     scrollToStepTop();
   };
 
-  // After moving between levels, bring the top of the step back into view if it scrolled away.
+  // After moving between steps or levels, the button that was pressed is gone. Move focus to
+  // the step heading so keyboard and screen-reader users land on (and hear) the new content,
+  // and bring it back into view if it scrolled away.
   const stepTopRef = useRef<HTMLHeadingElement>(null);
   const scrollToStepTop = () => {
     requestAnimationFrame(() => {
       const el = stepTopRef.current;
-      if (el && el.getBoundingClientRect().top < 80) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!el) return;
+      el.focus({ preventScroll: true });
+      if (el.getBoundingClientRect().top < 80) {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      }
     });
   };
+
+  // Every step change (forward, back, or from the stepper) moves focus to the new step's
+  // heading. Not on first render, so the page doesn't jump on load.
+  const shownStep = useRef(currentStep);
+  useEffect(() => {
+    if (shownStep.current === currentStep) return;
+    shownStep.current = currentStep;
+    scrollToStepTop();
+  }, [currentStep]);
 
   const selectProcedure = (procedure: Procedure) => {
     setState((prev) => ({ ...prev, procedure, promotionId: null, fromLink: false, date: null, timeSlot: null }));
@@ -470,10 +489,24 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
     }
   };
 
+  /** Moves focus to the first field with an error so its message is read out. */
+  const focusFirstError = (fieldErrorMap: Record<string, string | undefined>) => {
+    const first = FORM_FIELDS.find((field) => fieldErrorMap[field]);
+    if (first) requestAnimationFrame(() => document.getElementById(first)?.focus());
+  };
+
+  /** Ties a field to its error message for assistive technology. */
+  const fieldProps = (field: (typeof FORM_FIELDS)[number]) => ({
+    "aria-invalid": errors[field] ? true : undefined,
+    "aria-describedby": errors[field] ? `${field}-error` : undefined,
+  });
+
   const handleSubmit = async () => {
     const result = reservationFormSchema.safeParse(state.formData);
     if (!result.success) {
-      setErrors(fieldErrors(result.error));
+      const found = fieldErrors(result.error);
+      setErrors(found);
+      focusFirstError(found);
       return;
     }
 
@@ -501,6 +534,7 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
         onComplete(response.reservation);
       } else {
         setErrors({ ...response.fieldErrors, submit: response.error || "Възникна грешка" });
+        if (response.fieldErrors) focusFirstError(response.fieldErrors);
       }
     } catch (error) {
       console.error("Reservation failed:", error);
@@ -582,7 +616,7 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
             {hasDiscount && (
               <p className="text-xs">
                 <span className="mr-1.5 rounded bg-rose-dark px-1.5 py-0.5 font-semibold text-white">−{proc.discount_percentage}%</span>
-                <span className="text-taupe-400 line-through">{formatPrice(proc.price)}</span>
+                <span className="text-taupe-500 line-through">{formatPrice(proc.price)}</span>
               </p>
             )}
             <p className="font-display text-xl text-cocoa">{formatPrice(getFinalPrice(proc))}</p>
@@ -622,7 +656,7 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
         </span>
         <span className="shrink-0 text-right">
           {offer.regularPrice > offer.totalPrice && (
-            <span className="block text-sm text-taupe-400 line-through">{formatPrice(offer.regularPrice)}</span>
+            <span className="block text-sm text-taupe-500 line-through">{formatPrice(offer.regularPrice)}</span>
           )}
           <span className="block font-display text-2xl tabular-nums text-cocoa">{formatPrice(offer.totalPrice)}</span>
         </span>
@@ -712,7 +746,7 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
           {single && procedureHasDiscount(single) && (
             <span className="mb-0.5 block text-xs">
               <span className="mr-1.5 rounded bg-rose-dark px-1.5 py-0.5 font-semibold text-white">−{single.discount_percentage}%</span>
-              <span className="text-taupe-400 line-through">{formatPrice(single.price)}</span>
+              <span className="text-taupe-500 line-through">{formatPrice(single.price)}</span>
             </span>
           )}
           {!single && (
@@ -749,7 +783,7 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
                     aria-current={status === "current" ? "step" : undefined}
                     className={cn(
                       "relative z-10 flex flex-col items-center gap-2 transition-colors duration-300 disabled:cursor-default",
-                      status === "upcoming" ? "text-taupe-400" : "text-cocoa",
+                      status === "upcoming" ? "text-taupe-500" : "text-cocoa",
                       clickable && "hover:text-rose-dark"
                     )}
                   >
@@ -758,7 +792,7 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
                         "flex h-11 w-11 items-center justify-center rounded-full border transition-colors duration-300",
                         status === "completed" && "border-cocoa bg-cocoa text-white",
                         status === "current" && "border-gold bg-gold text-cocoa ring-4 ring-gold/20",
-                        status === "upcoming" && "border-taupe-300 bg-white text-taupe-400"
+                        status === "upcoming" && "border-taupe-300 bg-white text-taupe-500"
                       )}
                     >
                       {status === "completed" ? <Check className="h-5 w-5" aria-hidden="true" /> : <Icon className="h-5 w-5" aria-hidden="true" />}
@@ -809,8 +843,9 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
         {/* Step 1: Salon */}
         {currentStep === 1 && (
           <div key="step-1" className="animate-fade-in-up">
-            <p className="eyebrow mb-2">Стъпка 1 от 4</p>
-            <h2 className="mb-6 text-3xl">Къде ще ви посрещнем?</h2>
+            <h2 ref={stepTopRef} tabIndex={-1} className="mb-6 scroll-mt-28 text-3xl focus:outline-none">
+              <span className="sr-only">Стъпка 1 от 4: </span>Къде ще ви посрещнем?
+            </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {OFFICES.map((office) => (
                 <button
@@ -839,8 +874,9 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
         {/* Step 2: Procedure */}
         {currentStep === 2 && (
           <div key="step-2" className="animate-fade-in-up">
-            <p className="eyebrow mb-2">Стъпка 2 от 4</p>
-            <h2 ref={stepTopRef} className="mb-6 scroll-mt-28 text-3xl">Каква процедура желаете?</h2>
+            <h2 ref={stepTopRef} tabIndex={-1} className="mb-6 scroll-mt-28 text-3xl focus:outline-none">
+              <span className="sr-only">Стъпка 2 от 4: </span>Каква процедура желаете?
+            </h2>
 
             {/* Search */}
             <div className="relative mb-6">
@@ -851,13 +887,13 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Търсете процедура, напр. педикюр, мигли, лазер…"
                 aria-label="Търсене на процедура"
-                className="[&::-webkit-search-cancel-button]:appearance-none h-12 w-full rounded-md border border-taupe-200 bg-white pl-11 pr-10 text-sm placeholder:text-taupe-400 focus:border-cocoa focus:outline-none focus:ring-2 focus:ring-gold/30"
+                className="[&::-webkit-search-cancel-button]:appearance-none h-12 w-full rounded-md border border-taupe-200 bg-white pl-11 pr-10 text-sm placeholder:text-taupe-500 focus:border-cocoa focus:outline-none focus:ring-2 focus:ring-gold/30"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-taupe-400 hover:text-cocoa"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-taupe-500 hover:text-cocoa"
                   aria-label="Изчисти търсенето"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
@@ -959,8 +995,9 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
         {/* Step 3: Date and time */}
         {currentStep === 3 && (
           <div key="step-3" className="animate-fade-in-up">
-            <p className="eyebrow mb-2">Стъпка 3 от 4</p>
-            <h2 className="mb-6 text-3xl">Кога ви е удобно?</h2>
+            <h2 ref={stepTopRef} tabIndex={-1} className="mb-6 scroll-mt-28 text-3xl focus:outline-none">
+              <span className="sr-only">Стъпка 3 от 4: </span>Кога ви е удобно?
+            </h2>
 
             {earliest && (
               <button
@@ -1025,9 +1062,9 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
                       <span className="font-semibold text-cocoa">{format(state.date, "EEEE, d MMMM", { locale: bg })}</span>
                     </p>
                     {loadingSlots ? (
-                      <div className="flex items-center justify-center py-8">
+                      <div className="flex items-center justify-center py-8" role="status">
                         <Loader2 className="h-6 w-6 animate-spin text-gold-dark" aria-hidden="true" />
-                        <span className="ml-2 text-taupe-500">Зареждане...</span>
+                        <span className="ml-2 text-taupe-500">Зареждане на свободните часове...</span>
                       </div>
                     ) : timeSlots.some((slot) => slot.available) ? (
                       <div className="space-y-5">
@@ -1041,15 +1078,18 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
                                 {groupSlots.map((slot) => (
                                   <button
                                     key={slot.time}
+                                    type="button"
                                     onClick={() => slot.available && selectTimeSlot(slot.time)}
                                     disabled={!slot.available}
+                                    aria-pressed={slot.available ? state.timeSlot === slot.time : undefined}
+                                    aria-label={slot.available ? undefined : `${slot.time}, ${slot.booked ? "заето" : "недостъпно"}`}
                                     className={cn(
                                       "min-w-0 whitespace-nowrap rounded-md px-1 py-3 text-center text-sm font-medium tabular-nums transition-colors duration-200",
                                       state.timeSlot === slot.time
                                         ? "border border-cocoa bg-cocoa text-white"
                                         : slot.available
                                           ? "border border-taupe-200 bg-white text-cocoa hover:border-cocoa hover:bg-blush-light"
-                                          : "cursor-not-allowed border border-transparent bg-ivory text-taupe-400 line-through"
+                                          : "cursor-not-allowed border border-transparent bg-ivory text-taupe-500 line-through"
                                     )}
                                     title={slot.booked ? "Заето" : !slot.available ? "Недостъпно" : ""}
                                   >
@@ -1074,8 +1114,9 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
         {/* Step 4: Details */}
         {currentStep === 4 && (
           <div key="step-4" className="animate-fade-in-up">
-            <p className="eyebrow mb-2">Стъпка 4 от 4</p>
-            <h2 className="mb-2 text-3xl">Почти готово</h2>
+            <h2 ref={stepTopRef} tabIndex={-1} className="mb-2 scroll-mt-28 text-3xl focus:outline-none">
+              <span className="sr-only">Стъпка 4 от 4: </span>Почти готово
+            </h2>
             <p className="mb-6 text-taupe-600">Остава само да ни кажете как да се свържем с вас.</p>
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1083,6 +1124,8 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
                 <Label htmlFor="firstName">Име *</Label>
                 <Input
                   id="firstName"
+                  aria-required="true"
+                  {...fieldProps("firstName")}
                   autoComplete="given-name"
                   value={state.formData.firstName}
                   onChange={(e) => updateFormData("firstName", e.target.value)}
@@ -1090,13 +1133,15 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
                   className="h-12"
                 />
                 {errors.firstName && (
-                  <p className="text-sm text-red-700 mt-1">{errors.firstName}</p>
+                  <p id="firstName-error" className="text-sm text-danger-700 mt-1">{errors.firstName}</p>
                 )}
               </div>
               <div>
                 <Label htmlFor="lastName">Фамилия *</Label>
                 <Input
                   id="lastName"
+                  aria-required="true"
+                  {...fieldProps("lastName")}
                   autoComplete="family-name"
                   value={state.formData.lastName}
                   onChange={(e) => updateFormData("lastName", e.target.value)}
@@ -1104,7 +1149,7 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
                   className="h-12"
                 />
                 {errors.lastName && (
-                  <p className="text-sm text-red-700 mt-1">{errors.lastName}</p>
+                  <p id="lastName-error" className="text-sm text-danger-700 mt-1">{errors.lastName}</p>
                 )}
               </div>
             </div>
@@ -1112,6 +1157,8 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
               <Label htmlFor="phone">Телефон *</Label>
               <Input
                 id="phone"
+                aria-required="true"
+                {...fieldProps("phone")}
                 type="tel"
                 autoComplete="tel"
                 value={state.formData.phone}
@@ -1120,13 +1167,15 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
                 className="h-12"
               />
               {errors.phone && (
-                <p className="text-sm text-red-700 mt-1">{errors.phone}</p>
+                <p id="phone-error" className="text-sm text-danger-700 mt-1">{errors.phone}</p>
               )}
             </div>
             <div>
               <Label htmlFor="email">Имейл *</Label>
               <Input
                 id="email"
+                aria-required="true"
+                {...fieldProps("email")}
                 type="email"
                 autoComplete="email"
                 value={state.formData.email}
@@ -1135,22 +1184,22 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
                 className="h-12"
               />
               {errors.email && (
-                <p className="text-sm text-red-700 mt-1">{errors.email}</p>
+                <p id="email-error" className="text-sm text-danger-700 mt-1">{errors.email}</p>
               )}
             </div>
             <div>
               <Label htmlFor="note">Бележка (по избор)</Label>
               <Textarea
                 id="note"
+                {...fieldProps("note")}
                 value={state.formData.note}
                 onChange={(e) => updateFormData("note", e.target.value)}
                 placeholder="Допълнителна информация..."
                 rows={3}
                 maxLength={500}
-               
               />
               {errors.note && (
-                <p className="text-sm text-red-700 mt-1">{errors.note}</p>
+                <p id="note-error" className="text-sm text-danger-700 mt-1">{errors.note}</p>
               )}
             </div>
 
@@ -1173,7 +1222,7 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
             </label>
 
             {errors.submit && (
-              <div className="p-4 rounded-2xl border border-red-200 bg-red-50 text-red-700 text-sm" role="alert">
+              <div className="p-4 rounded-2xl border border-danger-200 bg-danger-50 text-danger-700 text-sm" role="alert">
                 {errors.submit}
               </div>
             )}

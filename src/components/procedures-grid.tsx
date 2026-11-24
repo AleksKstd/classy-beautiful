@@ -44,7 +44,7 @@ function ProcedureRow({ procedure, title }: { procedure: Procedure; title?: stri
         <span className="hidden text-sm text-taupe-600 sm:block">{formatDuration(procedure.duration_minutes)}</span>
         <span className="whitespace-nowrap text-right">
           {hasDiscount && (
-            <span className="mr-2 text-sm text-taupe-400 line-through">{formatPrice(procedure.price)}</span>
+            <span className="mr-2 text-sm text-taupe-500 line-through">{formatPrice(procedure.price)}</span>
           )}
           <span className="font-display text-xl tabular-nums text-cocoa">{formatPrice(getFinalPrice(procedure))}</span>
         </span>

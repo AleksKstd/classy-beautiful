@@ -87,7 +87,7 @@ export function HeroCarousel({ images }: HeroCarouselProps) {
                       <Link
                         href={`/rezervacii?procedureId=${image.procedure.id}`}
                         tabIndex={isActive ? 0 : -1}
-                        className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold hover:text-white focus-visible:outline-none focus-visible:underline"
+                        className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] rounded-sm text-gold underline-offset-4 hover:text-white focus-visible:text-white focus-visible:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
                       >
                         Запази тази процедура
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

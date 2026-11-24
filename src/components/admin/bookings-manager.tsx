@@ -74,9 +74,9 @@ const statusLabels: Record<ReservationStatus, string> = {
 };
 
 const statusColors: Record<ReservationStatus, string> = {
-  pending: "bg-yellow-100 text-yellow-800 border-yellow-200",
-  confirmed: "bg-green-100 text-green-800 border-green-200",
-  cancelled: "bg-red-100 text-red-400 border-red-200",
+  pending: "bg-warning-100 text-warning-800 border-warning-200",
+  confirmed: "bg-success-100 text-success-800 border-success-200",
+  cancelled: "bg-danger-100 text-danger-700 border-danger-200",
 };
 
 export function BookingsManager({ reservations: initialReservations, procedures, promotions }: BookingsManagerProps) {
@@ -241,7 +241,7 @@ export function BookingsManager({ reservations: initialReservations, procedures,
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         {notice ? (
-          <p role="status" className="rounded-lg bg-green-50 px-3 py-2 text-sm text-green-700">{notice}</p>
+          <p role="status" className="rounded-lg bg-success-50 px-3 py-2 text-sm text-success-700">{notice}</p>
         ) : (
           <span />
         )}
@@ -281,7 +281,7 @@ export function BookingsManager({ reservations: initialReservations, procedures,
               </span>
             </div>
             {pendingCounts[office] > 0 && (
-              <span className="bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+              <span className="bg-warning-600 text-white text-xs font-bold px-2 py-1 rounded-full">
                 {pendingCounts[office]} нови
               </span>
             )}
@@ -291,7 +291,7 @@ export function BookingsManager({ reservations: initialReservations, procedures,
 
       {/* Requests waiting for a decision */}
       {pendingQueue.length > 0 && (
-        <div className="bg-white rounded-2xl border-2 border-yellow-200 p-4 shadow-sm">
+        <div className="bg-white rounded-2xl border-2 border-warning-200 p-4 shadow-sm">
           <h3 className="font-semibold text-lg mb-1">Чакат потвърждение ({pendingQueue.length})</h3>
           <p className="text-sm text-taupe-500 mb-4">
             Клиентът получава имейл, когато потвърдите или отмените резервацията.
@@ -325,7 +325,7 @@ export function BookingsManager({ reservations: initialReservations, procedures,
                   variant="outline"
                   onClick={() => handleCancel(reservation.id)}
                   disabled={isPending}
-                  className="border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
+                  className="border-danger-200 text-danger-600 hover:bg-danger-50 hover:text-danger-700"
                 >
                   <X className="w-4 h-4 mr-1" />
                   Отмени
@@ -334,7 +334,7 @@ export function BookingsManager({ reservations: initialReservations, procedures,
             ))}
           </ul>
           {actionError && !selectedReservation && (
-            <p className="mt-3 p-3 bg-red-50 rounded-lg text-sm text-red-700">{actionError}</p>
+            <p className="mt-3 p-3 bg-danger-50 rounded-lg text-sm text-danger-700">{actionError}</p>
           )}
         </div>
       )}
@@ -364,7 +364,7 @@ export function BookingsManager({ reservations: initialReservations, procedures,
               }}
               modifiersClassNames={{
                 hasReservations: "bg-gold/20 font-semibold",
-                hasPending: "ring-2 ring-yellow-400",
+                hasPending: "ring-2 ring-warning-400",
               }}
             />
 
@@ -374,7 +374,7 @@ export function BookingsManager({ reservations: initialReservations, procedures,
                 <span>Има резервации</span>
               </div>
               <div className="flex items-center gap-1">
-                <div className="w-3 h-3 rounded ring-2 ring-yellow-400" />
+                <div className="w-3 h-3 rounded ring-2 ring-warning-400" />
                 <span>Чакащи</span>
               </div>
             </div>
@@ -387,11 +387,11 @@ export function BookingsManager({ reservations: initialReservations, procedures,
             <h3 className="font-semibold text-lg mb-4 flex items-center gap-2">
               <CalendarIcon className="w-5 h-5 text-gold" />
               {format(selectedDate, "EEEE, d MMMM yyyy", { locale: bg })}
-              <span className="text-taupe-400 font-normal">• {selectedOffice}</span>
+              <span className="text-taupe-500 font-normal">• {selectedOffice}</span>
             </h3>
 
             {selectedDateReservations.length === 0 ? (
-              <div className="text-center py-12 text-taupe-400">
+              <div className="text-center py-12 text-taupe-500">
                 <CalendarIcon className="w-12 h-12 mx-auto mb-3 opacity-50" />
                 <p>Няма резервации за този ден</p>
               </div>
@@ -405,9 +405,9 @@ export function BookingsManager({ reservations: initialReservations, procedures,
                       onClick={() => setSelectedReservation(reservation)}
                       className={cn(
                         "p-4 rounded-xl border-2 cursor-pointer transition-all hover:shadow-md",
-                        reservation.status === "pending" && "border-yellow-200 bg-yellow-50/50",
-                        reservation.status === "confirmed" && "border-green-200 bg-green-50/50",
-                        reservation.status === "cancelled" && "border-red-200 bg-red-50/50 opacity-60"
+                        reservation.status === "pending" && "border-warning-200 bg-warning-50/50",
+                        reservation.status === "confirmed" && "border-success-200 bg-success-50/50",
+                        reservation.status === "cancelled" && "border-danger-200 bg-danger-50/50 opacity-60"
                       )}
                     >
                       <div className="flex items-start justify-between">
@@ -471,7 +471,7 @@ export function BookingsManager({ reservations: initialReservations, procedures,
                   <Clock className="w-5 h-5 text-gold" />
                   <span>
                     {format(parseISO(selectedReservation.start_at), "HH:mm")} - {format(parseISO(selectedReservation.end_at), "HH:mm")}
-                    <span className="text-taupe-400 ml-2">({selectedReservation.procedure.duration_minutes} мин.)</span>
+                    <span className="text-taupe-500 ml-2">({selectedReservation.procedure.duration_minutes} мин.)</span>
                   </span>
                 </div>
                 <div className="flex items-center gap-3 text-taupe-700">
@@ -514,7 +514,7 @@ export function BookingsManager({ reservations: initialReservations, procedures,
                 )}
 
                 {selectedReservation.confirmation_email_sent && (
-                  <div className="mt-2 p-3 bg-green-50 rounded-lg text-sm text-green-700">
+                  <div className="mt-2 p-3 bg-success-50 rounded-lg text-sm text-success-700">
                     <Mail className="w-4 h-4 inline mr-2" />
                     Имейл за потвърждение е изпратен
                   </div>
@@ -522,7 +522,7 @@ export function BookingsManager({ reservations: initialReservations, procedures,
               </div>
 
               {actionError && (
-                <div className="mt-4 p-3 bg-red-50 rounded-lg text-sm text-red-700 flex items-center gap-2">
+                <div className="mt-4 p-3 bg-danger-50 rounded-lg text-sm text-danger-700 flex items-center gap-2">
                   <AlertCircle className="w-4 h-4" />
                   {actionError}
                 </div>
@@ -615,7 +615,7 @@ export function BookingsManager({ reservations: initialReservations, procedures,
                     onClick={() => handleCancel(selectedReservation.id)}
                     disabled={isPending}
                     variant="outline"
-                    className="flex-1 border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
+                    className="flex-1 border-danger-200 text-danger-600 hover:bg-danger-50 hover:text-danger-700"
                   >
                     {isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <X className="w-4 h-4 mr-2" />}
                     Отмени

@@ -112,7 +112,7 @@ export function AdminSettings({
 
           <div className="flex items-center justify-between p-4 bg-taupe-100 rounded-xl">
             <div className="flex items-center gap-3">
-              <Bell className={cn("w-5 h-5", notificationEnabled ? "text-green-500" : "text-taupe-400")} />
+              <Bell className={cn("w-5 h-5", notificationEnabled ? "text-success-500" : "text-taupe-400")} />
               <div>
                 <p className="font-medium">Известия за нови резервации</p>
                 <p className="text-sm text-taupe-500">
@@ -124,7 +124,7 @@ export function AdminSettings({
               onClick={() => setNotificationEnabled(!notificationEnabled)}
               className={cn(
                 "relative w-12 h-6 rounded-full transition-colors",
-                notificationEnabled ? "bg-green-500" : "bg-taupe-300"
+                notificationEnabled ? "bg-success-500" : "bg-taupe-300"
               )}
             >
               <div
@@ -165,8 +165,8 @@ export function AdminSettings({
       {/* Google Calendar Section */}
       <div className="bg-white rounded-2xl border border-taupe-200 p-6 shadow-sm">
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-8 h-8 rounded-lg bg-green-100 flex items-center justify-center">
-            <Calendar className="w-4 h-4 text-green-600" />
+          <div className="w-8 h-8 rounded-lg bg-success-100 flex items-center justify-center">
+            <Calendar className="w-4 h-4 text-success-600" />
           </div>
           <div>
             <h3 className="font-semibold">Google Calendar интеграция</h3>
@@ -219,7 +219,7 @@ export function AdminSettings({
                 onClick={() => copyToClipboard(calendarFeedUrl)}
                 className="flex-shrink-0"
               >
-                {copied ? <CheckCircle2 className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
+                {copied ? <CheckCircle2 className="w-4 h-4 text-success-500" /> : <Copy className="w-4 h-4" />}
               </Button>
             </div>
 
@@ -236,12 +236,12 @@ export function AdminSettings({
           </div>
 
           {/* Instructions */}
-          <div className="p-4 bg-green-50 rounded-xl border border-green-100">
+          <div className="p-4 bg-success-50 rounded-xl border border-success-100">
             <div className="flex gap-3">
-              <Info className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
-              <div className="text-sm text-green-700">
+              <Info className="w-5 h-5 text-success-500 flex-shrink-0 mt-0.5" />
+              <div className="text-sm text-success-700">
                 <p className="font-medium mb-2">Как да добавите календара в Google Calendar:</p>
-                <ol className="list-decimal list-inside space-y-1 text-green-600">
+                <ol className="list-decimal list-inside space-y-1 text-success-600">
                   <li>Сканирайте QR кода с телефона или натиснете бутона</li>
                   <li>Google Calendar ще ви попита дали да добавите календара</li>
                   <li>Потвърдете и резервациите ще се показват автоматично</li>
