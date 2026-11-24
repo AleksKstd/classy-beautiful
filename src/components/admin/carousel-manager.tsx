@@ -166,10 +166,10 @@ export function CarouselManager({ images: initialImages, procedures }: CarouselM
 
       {/* Show warning if some images failed to load */}
       {failedImages.size > 0 && (
-        <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-warning-50 border border-warning-200 rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <ImageOff className="w-5 h-5 text-amber-600" />
-            <p className="text-sm text-amber-800">
+            <ImageOff className="w-5 h-5 text-warning-600" />
+            <p className="text-sm text-warning-800">
               <strong>{failedImages.size} снимки</strong> не могат да бъдат заредени (липсват в хранилището).
             </p>
           </div>
@@ -178,7 +178,7 @@ export function CarouselManager({ images: initialImages, procedures }: CarouselM
             variant="outline"
             onClick={handleCleanupStaleEntries}
             disabled={cleaningUp}
-            className="border-amber-300 text-amber-700 hover:bg-amber-100"
+            className="border-warning-300 text-warning-700 hover:bg-warning-100"
           >
             {cleaningUp ? (
               <>
@@ -251,7 +251,7 @@ export function CarouselManager({ images: initialImages, procedures }: CarouselM
                     variant="outline"
                     onClick={() => handleDelete(image.id)}
                   >
-                    <Trash2 className="w-4 h-4 text-red-600" />
+                    <Trash2 className="w-4 h-4 text-danger-600" />
                   </Button>
                 </div>
               </div>

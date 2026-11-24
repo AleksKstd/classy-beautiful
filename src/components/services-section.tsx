@@ -29,7 +29,7 @@ export function ServicesSection() {
   return (
     <section id="uslugi" className="py-20 md:py-28 bg-champagne scroll-mt-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading eyebrow="Услуги" title="Какво правим" />
+        <SectionHeading title="Какво правим" />
 
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-cocoa/15">
           {services.map((service, index) => (

@@ -44,7 +44,7 @@ export function Footer() {
             const map = mapsUrl(office);
             return (
               <div key={office}>
-                <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-gold">{office}</h3>
+                <h2 className="mb-4 font-sans text-xs font-semibold uppercase tracking-[0.25em] text-gold">{office}</h2>
                 <address className="space-y-2 text-sm not-italic text-white/80">
                   {address && <p>{address}</p>}
                   {openingHoursLines().map((line) => (
@@ -67,7 +67,7 @@ export function Footer() {
           })}
 
           <div>
-            <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-gold">Контакти</h3>
+            <h2 className="mb-4 font-sans text-xs font-semibold uppercase tracking-[0.25em] text-gold">Контакти</h2>
             <ul className="space-y-2 text-sm text-white/80">
               <li>
                 <a href={`tel:${BUSINESS.phone}`} className="hover:text-white hover:underline underline-offset-4">

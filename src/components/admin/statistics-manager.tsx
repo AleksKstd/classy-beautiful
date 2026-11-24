@@ -32,13 +32,13 @@ type PopularityLevel =
   | "Най-непопулярна";
 
 const popularityConfig: Record<PopularityLevel, { color: string; bgColor: string; icon: "up" | "down" | "neutral" }> = {
-  "Най-популярна": { color: "text-emerald-700", bgColor: "bg-emerald-100", icon: "up" },
-  "Много популярна": { color: "text-green-700", bgColor: "bg-green-100", icon: "up" },
+  "Най-популярна": { color: "text-success-700", bgColor: "bg-success-100", icon: "up" },
+  "Много популярна": { color: "text-success-700", bgColor: "bg-success-100", icon: "up" },
   "Популярна": { color: "text-lime-700", bgColor: "bg-lime-100", icon: "up" },
-  "Средна": { color: "text-amber-700", bgColor: "bg-amber-100", icon: "neutral" },
-  "Не много популярна": { color: "text-orange-700", bgColor: "bg-orange-100", icon: "down" },
-  "Непопулярна": { color: "text-red-600", bgColor: "bg-red-100", icon: "down" },
-  "Най-непопулярна": { color: "text-red-800", bgColor: "bg-red-200", icon: "down" },
+  "Средна": { color: "text-warning-700", bgColor: "bg-warning-100", icon: "neutral" },
+  "Не много популярна": { color: "text-warning-700", bgColor: "bg-warning-100", icon: "down" },
+  "Непопулярна": { color: "text-danger-600", bgColor: "bg-danger-100", icon: "down" },
+  "Най-непопулярна": { color: "text-danger-800", bgColor: "bg-danger-200", icon: "down" },
 };
 
 export function StatisticsManager({ procedures, reservationLogs }: StatisticsManagerProps) {
@@ -153,7 +153,7 @@ export function StatisticsManager({ procedures, reservationLogs }: StatisticsMan
                   <tr key={stat.procedure.id} className="hover:bg-taupe-100 transition-colors">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs text-taupe-400 w-6">#{index + 1}</span>
+                        <span className="text-xs text-taupe-500 w-6">#{index + 1}</span>
                         <span className="font-medium text-cocoa">{stat.procedure.name}</span>
                       </div>
                     </td>

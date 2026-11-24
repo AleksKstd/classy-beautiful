@@ -213,7 +213,7 @@ export function ScheduleManager({ schedules: initialSchedules }: ScheduleManager
                         variant="outline"
                         onClick={() => handleDelete(schedule.id)}
                       >
-                        <Trash2 className="w-4 h-4 text-red-600" />
+                        <Trash2 className="w-4 h-4 text-danger-600" />
                       </Button>
                     </div>
                   );

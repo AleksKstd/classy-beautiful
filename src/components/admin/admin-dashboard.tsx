@@ -99,7 +99,7 @@ export function AdminDashboard({
                   <Icon className="w-4 h-4" aria-hidden="true" />
                   <span className="hidden sm:inline">{tab.label}</span>
                   {!!tab.badge && tab.badge > 0 && (
-                    <span className="bg-yellow-500 text-white text-xs font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">
+                    <span className="bg-warning-600 text-white text-xs font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">
                       {tab.badge}
                     </span>
                   )}

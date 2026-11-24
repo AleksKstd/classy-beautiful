@@ -24,7 +24,7 @@ export function PopularProcedures({ procedures }: PopularProceduresProps) {
         <div className="drop-dots absolute -top-10 -right-28 h-[22rem] w-[22rem]" />
       </div>
       <div className="container relative mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading eyebrow="Най-търсени" title="Любими процедури" />
+        <SectionHeading title="Любими процедури" />
 
         <ol className="overflow-hidden rounded-2xl bg-blush-light">
           {procedures.map((procedure, index) => (
@@ -42,7 +42,7 @@ export function PopularProcedures({ procedures }: PopularProceduresProps) {
                 </span>
                 <span className="text-right">
                   {hasDiscount(procedure) && (
-                    <span className="mr-2 text-sm text-taupe-400 line-through">{formatPrice(procedure.price)}</span>
+                    <span className="mr-2 text-sm text-taupe-500 line-through">{formatPrice(procedure.price)}</span>
                   )}
                   <span className="font-display text-xl text-cocoa">{formatPrice(getFinalPrice(procedure))}</span>
                 </span>

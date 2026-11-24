@@ -243,7 +243,7 @@ export function ProceduresManager({ procedures: initialProcedures }: ProceduresM
                     >
                       ← Обратно към списъка
                     </button>
-                    <p className="text-xs text-amber-600">
+                    <p className="text-xs text-warning-600">
                       Забележка: Новата категория ще се показва автоматично на сайта.
                     </p>
                   </div>
@@ -339,13 +339,13 @@ export function ProceduresManager({ procedures: initialProcedures }: ProceduresM
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Търсете по име, категория или специалист…"
           aria-label="Търсене на процедура"
-          className="[&::-webkit-search-cancel-button]:appearance-none h-12 w-full rounded-md border border-taupe-200 bg-white pl-11 pr-10 text-sm placeholder:text-taupe-400 focus:border-cocoa focus:outline-none focus:ring-2 focus:ring-gold/30"
+          className="[&::-webkit-search-cancel-button]:appearance-none h-12 w-full rounded-md border border-taupe-200 bg-white pl-11 pr-10 text-sm placeholder:text-taupe-500 focus:border-cocoa focus:outline-none focus:ring-2 focus:ring-gold/30"
         />
         {query && (
           <button
             type="button"
             onClick={() => setQuery("")}
-            className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-taupe-400 hover:text-cocoa"
+            className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-taupe-500 hover:text-cocoa"
             aria-label="Изчисти търсенето"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -377,7 +377,7 @@ export function ProceduresManager({ procedures: initialProcedures }: ProceduresM
                     <div className="flex flex-wrap items-center gap-2">
                       <h4 className="font-medium truncate">{proc.name}</h4>
                       {proc.discount_percentage && proc.discount_percentage > 0 && (
-                        <span className="bg-red-100 text-red-600 text-xs font-semibold px-2 py-1 rounded">
+                        <span className="bg-danger-100 text-danger-600 text-xs font-semibold px-2 py-1 rounded">
                           -{proc.discount_percentage}%
                         </span>
                       )}
@@ -417,7 +417,7 @@ export function ProceduresManager({ procedures: initialProcedures }: ProceduresM
                       {deletingId === proc.id ? (
                         <Loader2 className="w-4 h-4 animate-spin" />
                       ) : (
-                        <Trash2 className="w-4 h-4 text-red-600" />
+                        <Trash2 className="w-4 h-4 text-danger-600" />
                       )}
                     </Button>
                   </div>

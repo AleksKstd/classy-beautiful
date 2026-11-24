@@ -72,7 +72,6 @@ export function ReservationSuccess({
   return (
     <section className="py-12 md:py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-xl">
-        <p className="eyebrow mb-4">Очаква потвърждение</p>
         <h1 className="mb-4 text-4xl italic sm:text-5xl">Благодарим ви, {reservation.firstName}.</h1>
         <p className="mb-6 text-taupe-600">
           Получихме заявката ви. Часът <strong className="font-semibold text-cocoa">все още не е потвърден</strong>:

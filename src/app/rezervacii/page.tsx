@@ -40,7 +40,6 @@ function ReservationContent() {
       </div>
       <div className="container relative mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
         <div className="text-center mb-12">
-          <p className="eyebrow mb-4">Онлайн резервация</p>
           <h1 className="text-5xl sm:text-6xl mb-4">Запази час</h1>
           <p className="text-taupe-600">
             Четири кратки стъпки: салон, процедура, дата и час, вашите данни.

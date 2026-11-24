@@ -40,7 +40,7 @@ function Calendar({
         day_selected:
           "bg-cocoa text-white hover:bg-cocoa hover:text-white focus:bg-cocoa focus:text-white",
         day_today: "font-semibold underline decoration-gold decoration-2 underline-offset-4",
-        day_outside: "day-outside text-taupe-400 opacity-50",
+        day_outside: "day-outside text-taupe-500 opacity-50",
         day_disabled: "text-taupe-300 line-through decoration-taupe-300 hover:bg-transparent cursor-default",
         day_hidden: "invisible",
         ...classNames,

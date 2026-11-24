@@ -64,7 +64,7 @@ function formFrom(promotion: Promotion): FormState {
 
 function statusOf(promotion: Promotion): { label: string; className: string } {
   if (!promotion.is_active) return { label: "Скрита", className: "bg-taupe-200 text-taupe-700" };
-  if (isPromotionLive(promotion)) return { label: "Активна", className: "bg-green-100 text-green-800" };
+  if (isPromotionLive(promotion)) return { label: "Активна", className: "bg-success-100 text-success-800" };
   const today = toDateKey(new Date());
   if (promotion.starts_on && promotion.starts_on > today) return { label: "Предстои", className: "bg-blush text-rose-dark" };
   return { label: "Изтекла", className: "bg-taupe-200 text-taupe-700" };
@@ -348,7 +348,7 @@ export function PromotionsManager({ promotions, procedures }: PromotionsManagerP
                       <button
                         type="button"
                         onClick={() => toggleProcedure(id)}
-                        className="p-1 text-taupe-500 hover:text-red-700"
+                        className="p-1 text-taupe-500 hover:text-danger-700"
                         aria-label={`Премахни ${procedure?.name ?? "процедурата"}`}
                       >
                         <X className="h-4 w-4" aria-hidden="true" />
@@ -366,7 +366,7 @@ export function PromotionsManager({ promotions, procedures }: PromotionsManagerP
                 onChange={(e) => setPickerQuery(e.target.value)}
                 placeholder="Търсете процедура за добавяне…"
                 aria-label="Търсене на процедура за промоцията"
-                className="[&::-webkit-search-cancel-button]:appearance-none h-11 w-full rounded-md border border-taupe-200 bg-white pl-9 pr-3 text-sm placeholder:text-taupe-400 focus:border-cocoa focus:outline-none focus:ring-2 focus:ring-gold/30"
+                className="[&::-webkit-search-cancel-button]:appearance-none h-11 w-full rounded-md border border-taupe-200 bg-white pl-9 pr-3 text-sm placeholder:text-taupe-500 focus:border-cocoa focus:outline-none focus:ring-2 focus:ring-gold/30"
               />
             </div>
             <ul className="mt-2 max-h-64 divide-y divide-taupe-100 overflow-y-auto rounded-md border border-taupe-200">
@@ -445,7 +445,7 @@ export function PromotionsManager({ promotions, procedures }: PromotionsManagerP
             )}
           </div>
 
-          {error && <p className="rounded-md bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+          {error && <p className="rounded-md bg-danger-50 p-3 text-sm text-danger-700">{error}</p>}
 
           <div className="flex flex-col-reverse gap-3 border-t border-taupe-200 pt-6 sm:flex-row sm:justify-end">
             <Button type="button" variant="outline" onClick={close} disabled={isPending} className="w-full px-6 sm:w-auto">
@@ -505,7 +505,7 @@ export function PromotionsManager({ promotions, procedures }: PromotionsManagerP
                     <Edit className="h-4 w-4" />
                   </Button>
                   <Button size="sm" variant="outline" onClick={() => remove(promotion)} disabled={isPending} aria-label="Изтрий">
-                    <Trash2 className="h-4 w-4 text-red-600" />
+                    <Trash2 className="h-4 w-4 text-danger-600" />
                   </Button>
                 </div>
               </li>

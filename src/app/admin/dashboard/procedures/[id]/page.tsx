@@ -133,7 +133,7 @@ export default function EditProcedurePage() {
 
         {/* Error */}
         {error && (
-          <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-red-600">
+          <div className="mb-6 p-4 bg-danger-50 border border-danger-200 rounded-xl text-danger-600">
             {error}
           </div>
         )}
@@ -238,7 +238,7 @@ export default function EditProcedurePage() {
               variant="outline"
               onClick={handleDelete}
               disabled={deleting}
-              className="w-full border-red-200 px-6 text-red-700 hover:border-red-300 hover:bg-red-50 hover:text-red-700 sm:mr-auto sm:w-auto"
+              className="w-full border-danger-200 px-6 text-danger-700 hover:border-danger-300 hover:bg-danger-50 hover:text-danger-700 sm:mr-auto sm:w-auto"
             >
               {deleting ? (
                 <>

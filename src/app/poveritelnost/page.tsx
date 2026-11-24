@@ -27,7 +27,6 @@ export default function PrivacyPolicyPage() {
 
   return (
     <article className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 max-w-3xl">
-      <p className="eyebrow mb-4">Поверителност</p>
       <h1 className="text-5xl sm:text-6xl mb-4">Политика за поверителност</h1>
       <p className="text-sm text-taupe-500 mb-12">Последна актуализация: {LEGAL.privacyPolicyUpdated}</p>
 
