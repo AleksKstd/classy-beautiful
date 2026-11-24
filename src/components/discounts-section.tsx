@@ -27,6 +27,7 @@ export function DiscountsSection({ procedures, offers = [] }: DiscountsSectionPr
       </div>
       <div className="container relative mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12 max-w-2xl">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-gold">Оферти</p>
           <h2 className="text-4xl sm:text-5xl leading-tight">{offers.length > 0 ? "Текущи промоции" : "Текущи отстъпки"}</h2>
         </div>
 

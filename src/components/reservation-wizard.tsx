@@ -975,10 +975,7 @@ export function ReservationWizard({ onComplete, preSelectedProcedureId, preSelec
                     <div>
                       {/* Trail only from two levels down; one level up is already the back link */}
                       {trail.length > 2 && (
-                        <p className="mb-1 text-sm text-taupe-500">
-                          <span className="sr-only">Път: </span>
-                          {trail.slice(0, -1).map((node) => titleCase(node.name)).join(" › ")}
-                        </p>
+                        <p className="eyebrow mb-1">{trail.slice(0, -1).map((node) => node.name).join(" · ")}</p>
                       )}
                       <h3 className="font-display text-2xl text-cocoa">{titleCase(currentNode.name)}</h3>
                     </div>

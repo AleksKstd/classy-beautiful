@@ -24,7 +24,7 @@ export function PopularProcedures({ procedures }: PopularProceduresProps) {
         <div className="drop-dots absolute -top-10 -right-28 h-[22rem] w-[22rem]" />
       </div>
       <div className="container relative mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading title="Любими процедури" />
+        <SectionHeading eyebrow="Най-търсени" title="Любими процедури" />
 
         <ol className="overflow-hidden rounded-2xl bg-blush-light">
           {procedures.map((procedure, index) => (

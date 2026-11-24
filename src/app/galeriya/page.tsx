@@ -31,6 +31,7 @@ export default async function GalleryPage() {
         </div>
         <div className="container relative mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
+            <p className="eyebrow mb-4">Галерия</p>
             <h1 className="text-5xl sm:text-6xl text-brand-black mb-4">Нашата работа</h1>
             <p className="text-taupe-600 leading-relaxed">
               Снимки от салона и резултати от процедурите. Харесва ви нещо? Запазете същата процедура с едно докосване.

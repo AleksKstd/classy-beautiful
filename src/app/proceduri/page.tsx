@@ -38,6 +38,7 @@ export default async function ProceduresPage() {
         </div>
         <div className="container relative mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
+            <p className="eyebrow mb-4">Ценоразпис</p>
             <h1 className="text-5xl sm:text-6xl text-brand-black mb-4">Нашите процедури</h1>
             <p className="text-taupe-600 leading-relaxed">
               Цени и продължителност на всички процедури. Изберете процедура, за да запазите час.
